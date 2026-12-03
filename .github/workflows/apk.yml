@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o '*.zip'
+      - name: Usar solo el ZIP mas nuevo
+        run: |
+          nuevo=$(for z in *.zip; do echo "$(unzip -p "$z" Reproductor/app/build.gradle.kts | grep versionCode | tr -dc 0-9) $z"; done | sort -n | tail -1 | cut -d' ' -f2-)
+          unzip -o "$nuevo"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
